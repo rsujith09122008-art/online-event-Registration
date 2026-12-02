@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SRM TRP Event Registration</title>
+<style>
+:root{
+ --bg:#f1f5f9;--text:#172554;--surface:#fff;--navy:#102b50;--navy2:#173d69;
+ --btn:#174a80;--card:#eaf2ff;--border:#cbd5e1;--cell:#ddd;--shadow:#0001;
+ color-scheme:light;box-sizing:border-box;
+ padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0b1220;--text:#e2e8f0;--surface:#111b2e;--navy:#0a1a33;--navy2:#12305a;
+ --btn:#2563a8;--card:#172a47;--border:#334155;--cell:#2b3a52;--shadow:#0006;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0b1220;--text:#e2e8f0;--surface:#111b2e;--navy:#0a1a33;--navy2:#12305a;
+ --btn:#2563a8;--card:#172a47;--border:#334155;--cell:#2b3a52;--shadow:#0006;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+header{background:var(--navy);color:#fff;padding:25px;text-align:center}
+header h1{margin:5px;font-size:25px}
+header p,header h3{margin:5px}
+nav{background:var(--navy2);padding:12px;text-align:center}
+nav button{background:#fff;color:#173d69;border:0;padding:10px 18px;margin:4px;border-radius:5px;cursor:pointer;font-weight:bold}
+.container{max-width:850px;margin:25px auto;background:var(--surface);padding:25px;border-radius:12px;box-shadow:0 3px 15px var(--shadow)}
+h2{color:var(--navy2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#9cc3f5}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:11px;margin-top:7px;margin-bottom:15px;border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text);font:inherit}
+textarea{height:75px}
+.mainbtn{background:var(--btn);color:#fff;border:0;padding:12px 20px;border-radius:5px;cursor:pointer;font-weight:bold}
+.danger{background:#dc2626;color:#fff}
+.success{background:#15803d;color:#fff}
+td button{border:0;border-radius:5px;cursor:pointer;color:#fff;background:var(--btn);margin:3px;padding:7px}
+.hidden{display:none}
+.card{background:var(--card);padding:15px;border-radius:8px;margin:10px 0}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{border:1px solid var(--cell);padding:10px;text-align:left}
+th{background:var(--navy2);color:#fff}
+.tablewrap{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--card);padding:15px;border-radius:8px;text-align:center}
+.stat h2{margin:0}
+footer{background:var(--navy);color:#fff;padding:20px;text-align:center}
+footer p{margin:4px}
+@media(max-width:600px){
+ .grid,.stats{grid-template-columns:1fr}
+ .container{margin:12px;padding:17px}
+}
+</style>
+</head>
+<body>
+ 
+<header>
+<h1>SRM TRP ENGINEERING COLLEGE</h1>
+<p>TRICHY | TAMIL NADU</p>
+<h3>ONLINE EVENT REGISTRATION PORTAL</h3>
+</header>
+ 
+<nav>
+<button onclick="showPage('register')">Registration Form</button>
+<button onclick="showPage('admin')">Admin Login</button>
+</nav>
+ 
+<!-- REGISTRATION FORM -->
+<div class="container" id="register">
+<h2>Event Registration</h2>
+<p>Fill in your details carefully.</p>
+ 
+<form id="regForm">
+<div class="grid">
+<div><label>Full Name</label><input name="name" required></div>
+<div><label>Email Address</label><input name="email" type="email" required></div>
+<div><label>Mobile Number</label><input name="phone" type="tel" pattern="[0-9]{10}" title="10 digit mobile number" required></div>
+<div><label>College / Organization</label><input name="org" required></div>
+<div>
+<label>Year / Designation</label>
+<select name="year" required>
+<option value="">Select</option>
+<option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Faculty</option><option>Other</option>
+</select>
+</div>
+<div>
+<label>Select Event</label>
+<select name="event" required>
+<option value="">Choose Event</option>
+<option>Hackathon</option>
+<option>Paper Presentation</option>
+<option>Technical Workshop</option>
+<option>Project Expo</option>
+<option>Cultural Night</option>
+</select>
+</div>
+<div>
+<label>Participation Type</label>
+<select name="type" id="type" required>
+<option value="">Select</option>
+<option>Individual</option>
+<option>Team</option>
+</select>
+</div>
+<div id="teamBox" class="hidden">
+<label>Team Size</label>
+<input name="team" id="team" type="number" min="2" max="6" placeholder="2 - 6">
+</div>
+<div>
+<label>Food Preference</label>
+<select name="food" required>
+<option value="">Select</option>
+<option>Veg</option><option>Non-Veg</option>
+</select>
+</div>
+</div>
+ 
+<label>Comments / Special Requirements</label>
+<textarea name="notes"></textarea>
+ 
+<button class="mainbtn" type="submit">Submit Registration</button>
+</form>
+ 
+<div id="result" class="card hidden"></div>
+</div>
+ 
+<!-- ADMIN LOGIN -->
+<div class="container hidden" id="admin">
+<h2>Administrator Login</h2>
+<label>Username</label>
+<input id="username" placeholder="Admin username">
+<label>Password</label>
+<input id="password" type="password" placeholder="Admin password">
+<button class="mainbtn" onclick="login()">Login</button>
+<p id="loginMsg"></p>
+</div>
+ 
+<!-- ADMIN DASHBOARD -->
+<div class="container hidden" id="dashboard">
+<h2>Admin Dashboard</h2>
+ 
+<div class="stats">
+<div class="stat"><h2 id="total">0</h2><p>Total Registrations</p></div>
+<div class="stat"><h2 id="approved">0</h2><p>Confirmed</p></div>
+<div class="stat"><h2 id="pending">0</h2><p>Pending</p></div>
+</div>
+<br>
+<input id="search" placeholder="Search participant name..." oninput="displayData()">
+ 
+<div class="tablewrap">
+<table>
+<thead>
+<tr><th>ID</th><th>Name</th><th>Phone</th><th>Event</th><th>Type</th><th>Status</th><th>Actions</th></tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+</div>
+<br>
+<button class="mainbtn" onclick="exportCSV()">Download CSV</button>
+<button class="mainbtn danger" onclick="logout()">Logout</button>
+</div>
+ 
+<footer>
+<p>SRM TRP Engineering College | Trichy</p>
+<p>Online Event Registration System</p>
+</footer>
+ 
+<script>
+// DEMO ADMIN CREDENTIALS (client-side only, not secure)
+const ADMIN_USER="admin";
+const ADMIN_PASS="Event@123";
+ 
+let memory=[];
+function getData(){
+ try{return JSON.parse(localStorage.getItem("registrations")||"[]")}
+ catch(e){return memory}
+}
+function saveData(d){
+ memory=d;
+ try{localStorage.setItem("registrations",JSON.stringify(d))}catch(e){}
+}
+ 
+function showPage(p){
+ ["register","admin","dashboard"].forEach(id=>document.getElementById(id).classList.add("hidden"));
+ document.getElementById(p).classList.remove("hidden");
+}
+ 
+// Show team size only for team entries
+document.getElementById("type").addEventListener("change",function(){
+ const box=document.getElementById("teamBox"),t=document.getElementById("team");
+ const isTeam=this.value==="Team";
+ box.classList.toggle("hidden",!isTeam);
+ t.required=isTeam;
+ if(!isTeam)t.value="";
+});
+ 
+document.getElementById("regForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const data=Object.fromEntries(new FormData(this).entries());
+ const all=getData();
+ data.id="EVT"+Date.now();
+ data.status="Pending";
+ data.date=new Date().toLocaleDateString();
+ all.push(data);
+ saveData(all);
+ 
+ const r=document.getElementById("result");
+ r.classList.remove("hidden");
+ r.innerHTML="";
+ const h=document.createElement("h3");h.textContent="Registration Submitted Successfully!";
+ const p1=document.createElement("p");p1.append("Registration ID: ");
+ const b=document.createElement("b");b.textContent=data.id;p1.appendChild(b);
+ const p2=document.createElement("p");p2.textContent="Please save your registration ID.";
+ r.append(h,p1,p2);
+ this.reset();
+ document.getElementById("teamBox").classList.add("hidden");
+});
+ 
+function login(){
+ const u=document.getElementById("username").value;
+ const p=document.getElementById("password").value;
+ if(u===ADMIN_USER&&p===ADMIN_PASS){
+ document.getElementById("loginMsg").innerText="";
+ showPage("dashboard");displayData();
+ }else{
+ document.getElementById("loginMsg").innerText="Invalid username or password";
+ }
+}
+ 
+function displayData(){
+ const all=getData();
+ const s=document.getElementById("search").value.toLowerCase();
+ document.getElementById("total").innerText=all.length;
+ document.getElementById("approved").innerText=all.filter(a=>a.status==="Confirmed").length;
+ document.getElementById("pending").innerText=all.filter(a=>a.status==="Pending").length;
+ 
+ const list=document.getElementById("list");
+ list.innerHTML="";
+ all.filter(a=>(a.name||"").toLowerCase().includes(s)).forEach(a=>{
+ const tr=document.createElement("tr");
+ [a.id,a.name,a.phone,a.event,a.type==="Team"?"Team ("+(a.team||"?")+")":a.type,a.status].forEach(v=>{
+ const td=document.createElement("td");td.textContent=v||"";tr.appendChild(td);
+ });
+ const act=document.createElement("td");
+ [["Confirm","success",()=>updateStatus(a.id,"Confirmed")],
+ ["Reject","danger",()=>updateStatus(a.id,"Rejected")],
+ ["Edit","",()=>editEntry(a.id)],
+ ["Delete","danger",()=>deleteEntry(a.id)]].forEach(([t,c,f])=>{
+ const b=document.createElement("button");
+ b.textContent=t;if(c)b.className=c;b.onclick=f;act.appendChild(b);
+ });
+ tr.appendChild(act);list.appendChild(tr);
+ });
+}
+ 
+function updateStatus(id,status){
+ const d=getData();const x=d.find(a=>a.id===id);
+ if(x)x.status=status;
+ saveData(d);displayData();
+}
+ 
+function editEntry(id){
+ const d=getData();const x=d.find(a=>a.id===id);
+ if(!x)return;
+ const name=prompt("Participant Name",x.name);if(name===null)return;
+ const phone=prompt("Mobile Number",x.phone);if(phone===null)return;
+ const ev=prompt("Event",x.event);if(ev===null)return;
+ x.name=name;x.phone=phone;x.event=ev;
+ saveData(d);displayData();
+}
+ 
+function deleteEntry(id){
+ if(!confirm("Delete this registration?"))return;
+ saveData(getData().filter(a=>a.id!==id));displayData();
+}
+ 
+function exportCSV(){
+ const d=getData();
+ if(!d.length){alert("No registrations available");return;}
+ const cols=["id","name","email","phone","org","year","event","type","team","food","notes","status","date"];
+ const csv=[cols.join(","),...d.map(a=>cols.map(k=>'"'+String(a[k]||"").replace(/"/g,'""')+'"').join(","))].join("\n");
+ const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ const l=document.createElement("a");
+ l.href=url;l.download="Event_Registrations.csv";l.click();
+ URL.revokeObjectURL(url);
+}
+ 
+function logout(){showPage("register");}
+showPage("register");
+</script>
+</body>
+</html>
